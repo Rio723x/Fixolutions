@@ -5458,3 +5458,60 @@ section.relative.min-h-screen h1+p {
 @media(min-width:1280px){.xl\:text-8xl{font-size:6rem;line-height:1}}
 @media(min-width:640px){.sm\:w-\[calc\(50\%-0\.75rem\)\]{width:calc(50% - 0.75rem)}}
 @media(min-width:1024px){.lg\:w-\[calc\(25\%-1\.2rem\)\]{width:calc(25% - 1.2rem)}}
+
+@keyframes swap0 { 
+  0%, 100% { transform: rotate(-16deg) translateX(-8rem) translateY(3rem); z-index: 10; opacity: 1; } 
+  25% { transform: rotate(-6deg) translateX(-3rem) translateY(1rem); z-index: 20; opacity: 1; } 
+  50% { transform: rotate(6deg) translateX(3rem) translateY(1rem); z-index: 30; opacity: 1; } 
+  75% { transform: rotate(16deg) translateX(8rem) translateY(3rem); z-index: 40; opacity: 1; } 
+}
+@keyframes swap1 { 
+  0%, 100% { transform: rotate(-6deg) translateX(-3rem) translateY(1rem); z-index: 20; opacity: 1; } 
+  25% { transform: rotate(6deg) translateX(3rem) translateY(1rem); z-index: 30; opacity: 1; } 
+  50% { transform: rotate(16deg) translateX(8rem) translateY(3rem); z-index: 40; opacity: 1; } 
+  75% { transform: rotate(-16deg) translateX(-8rem) translateY(3rem); z-index: 10; opacity: 1; } 
+}
+@keyframes swap2 { 
+  0%, 100% { transform: rotate(6deg) translateX(3rem) translateY(1rem); z-index: 30; opacity: 1; } 
+  25% { transform: rotate(16deg) translateX(8rem) translateY(3rem); z-index: 40; opacity: 1; } 
+  50% { transform: rotate(-16deg) translateX(-8rem) translateY(3rem); z-index: 10; opacity: 1; } 
+  75% { transform: rotate(-6deg) translateX(-3rem) translateY(1rem); z-index: 20; opacity: 1; } 
+}
+@keyframes swap3 { 
+  0%, 100% { transform: rotate(16deg) translateX(8rem) translateY(3rem); z-index: 40; opacity: 1; } 
+  25% { transform: rotate(-16deg) translateX(-8rem) translateY(3rem); z-index: 10; opacity: 1; } 
+  50% { transform: rotate(-6deg) translateX(-3rem) translateY(1rem); z-index: 20; opacity: 1; } 
+  75% { transform: rotate(6deg) translateX(3rem) translateY(1rem); z-index: 30; opacity: 1; } 
+}
+
+.card-swap-anim-0 { animation: swap0 12s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.card-swap-anim-1 { animation: swap1 12s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.card-swap-anim-2 { animation: swap2 12s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.card-swap-anim-3 { animation: swap3 12s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+
+/* Pause on hover */
+.group:hover .card-swap-anim-0, 
+.group:hover .card-swap-anim-1, 
+.group:hover .card-swap-anim-2, 
+.group:hover .card-swap-anim-3 { 
+  animation-play-state: paused; 
+}
+/* Allow interacting with cards on hover */
+.group:hover .card-swap-anim-0:hover, 
+.group:hover .card-swap-anim-1:hover, 
+.group:hover .card-swap-anim-2:hover, 
+.group:hover .card-swap-anim-3:hover { 
+  transform: scale(1.1) translateY(-2rem) !important;
+  z-index: 50 !important;
+}
+
+
+@keyframes conveyor {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Base styles for the new animation */
+.animate-\[conveyor_15s_linear_infinite\] {
+  animation: conveyor 15s linear infinite;
+}
